@@ -1,0 +1,62 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice Generator (ZAR)</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        .container {
+            max-width: 400px;
+            margin: auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+        }
+
+        input, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+        }
+
+        #invoice {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid black;
+            background: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Invoice Generator (ZAR)</h2>
+        <input type="text" id="customerName" placeholder="Customer Name">
+        <input type="number" id="amount" placeholder="Amount (ZAR)">
+        <button onclick="generateInvoice()">Generate Invoice</button>
+        <div id="invoice"></div>
+    </div>
+
+    <script>
+        function generateInvoice() {
+            var customer = document.getElementById("customerName").value;
+            var amount = document.getElementById("amount").value;
+
+            if (customer === "" || amount === "") {
+                alert("Please enter all details.");
+                return;
+            }
+
+            document.getElementById("invoice").innerHTML = `
+                    <h3>Invoice Details</h3>
+                    <p><strong>Customer:</strong> ${customer}</p>
+                    <p><strong>Date:</strong> ${new Date().toLocaleDateString()}</p>
+                    <p><strong>Amount:</strong> R${parseFloat(amount).toFixed(2)}</p>
+                `;
+        }
+    </script>
+</body>
+</html>
